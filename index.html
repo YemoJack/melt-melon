@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>软西瓜 · 果冻工坊</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-reduced="false">
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="brand">
+        <canvas id="brand-icon" width="112" height="112" aria-hidden="true"></canvas>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-name">软西瓜</span>
+            <span class="brand-divider">|</span>
+            <span class="brand-edition">挑战版</span>
+          </div>
+          <span class="brand-sub">MELON CLUB · 果冻工坊</span>
+        </div>
+      </div>
+
+      <nav class="utility-nav" aria-label="游戏工具栏">
+        <button type="button" class="nav-btn" id="btn-lab">
+          <span class="nav-icon" aria-hidden="true">◎</span>
+          <span>慢镜头</span>
+        </button>
+        <button type="button" class="nav-btn" id="btn-rules">
+          <span class="nav-icon" aria-hidden="true">?</span>
+          <span>玩法</span>
+        </button>
+        <button type="button" class="nav-btn" id="btn-sound" aria-pressed="false">
+          <span class="nav-icon sound-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8v4h3.5L11 15.5v-11L6.5 8H3z" />
+              <path class="sound-waves" d="M14 7.5a3.5 3.5 0 0 1 0 5M16.2 5.4a6.5 6.5 0 0 1 0 9.2" />
+              <line class="muted-mark" x1="3" y1="3" x2="17" y2="17" />
+            </svg>
+          </span>
+          <span id="sound-label">声音</span>
+        </button>
+        <button type="button" class="nav-btn" id="btn-pause" aria-pressed="false">
+          <span class="nav-icon" id="pause-icon" aria-hidden="true">‖</span>
+          <span id="pause-label">暂停</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main 3-Column Desktop Layout -->
+    <main class="studio-grid">
+      <!-- Left Column: Editorial Intro & Goal Melon -->
+      <section class="introduction" aria-label="游戏简介">
+        <div class="overline">
+          <span class="overline-dot" aria-hidden="true"></span>
+          <span>一小池，软乎乎</span>
+        </div>
+        <h1 class="hero-title">揉一揉，合个大西瓜<span class="accent-dot">。</span></h1>
+        <p class="hero-desc">
+          每颗水果都是软弹果冻。落池后会轻轻压扁、回弹；卡在窄缝里时，试着揉软一下或倾斜果池，帮它们滑到一起。
+        </p>
+
+        <figure class="goal-showcase">
+          <div class="goal-card">
+            <canvas id="goal-fruit" width="420" height="420" aria-label="目标水果：西瓜"></canvas>
+            <figcaption class="goal-caption">今天，合到这颗！</figcaption>
+          </div>
+        </figure>
+
+        <p class="leaf-note">
+          <span class="leaf-glyph" aria-hidden="true">❦</span>
+          <span>留点空隙，也留点好运。</span>
+        </p>
+      </section>
+
+      <!-- Center Column: Scores & Soft-Body Tank -->
+      <section class="play-column" aria-label="水果池主区域">
+        <div class="score-bar">
+          <div class="score-block">
+            <span class="score-label">这一局</span>
+            <div class="score-value-row">
+              <strong id="score" class="score-number">0</strong>
+              <span id="combo" class="combo-badge" hidden>连续合成 2 次</span>
+            </div>
+          </div>
+          <div class="score-block score-block-right">
+            <span class="score-label">最高纪录</span>
+            <strong id="best" class="score-number score-best">0</strong>
+          </div>
+        </div>
+
+        <div id="board-wrap" class="board-wrap">
+          <div class="board-backdrop" aria-hidden="true">
+            <div class="window-shadow"></div>
+            <div class="wall-ticks">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="tank-watermark">FRESH &amp; SOFT</div>
+          </div>
+
+          <!-- Top Danger Line Overlay -->
+          <div id="danger-line" class="danger-line" aria-hidden="true">
+            <span class="danger-label">留点空隙</span>
+            <span id="danger-note" class="danger-note" hidden>快超线了 · 3.0s</span>
+          </div>
+
+          <!-- Status Pill inside tank -->
+          <div id="board-message" class="board-message" role="status" aria-live="polite" hidden></div>
+
+          <!-- Main Soft-Body Game Canvas -->
+          <canvas
+            id="game"
+            width="460"
+            height="640"
+            tabindex="0"
+            role="application"
+            aria-label="软西瓜果冻池：左右移动瞄准，松手投放，A 和 D 倾斜，Space 揉软，P 暂停"
+          ></canvas>
+
+          <!-- Pause Frost Cover -->
+          <div id="pause-cover" class="pause-cover" hidden>
+            <div class="pause-card">
+              <p class="pause-eyebrow">PAUSE</p>
+              <h2>歇一会儿</h2>
+              <p class="pause-sub">果冻等你回来。</p>
+              <button type="button" class="primary-btn" id="btn-resume">继续合成 ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle tilt indicator bar beneath tank floor -->
+        <div class="tilt-indicator-wrap" aria-hidden="true">
+          <div id="tilt-indicator" class="tilt-indicator"></div>
+        </div>
+
+        <!-- Coach / Interactive Tutorial Strip -->
+        <div id="coach" class="coach">
+          <span id="coach-step" class="coach-step">01</span>
+          <p id="coach-text" class="coach-text">左右移动，给第一颗水果选个落点；拖出果池松手可取消。</p>
+          <button type="button" id="btn-skip-coach" class="coach-skip">跳过教学</button>
+        </div>
+      </section>
+
+      <!-- Right Column: Next Ticket, Soften & Tilt Controls, Tips -->
+      <aside class="companion" aria-label="下一颗与控制面板">
+        <div class="next-ticket">
+          <span class="ticket-label">接下来</span>
+          <div class="ticket-canvas-wrap">
+            <canvas id="next-fruit" width="260" height="260" aria-label="下一颗水果预览"></canvas>
+          </div>
+          <strong id="next-name" class="ticket-name">蓝莓</strong>
+        </div>
+
+        <div class="touch-controls">
+          <button type="button" id="btn-tilt-left" class="tilt-btn" aria-label="向左倾斜果池">
+            <span class="tilt-title">↶ 左倾</span>
+            <span class="tilt-cost">10/秒</span>
+          </button>
+
+          <button type="button" id="soften-button" class="soften-button">
+            <span class="soften-main">
+              <span class="soften-wave" aria-hidden="true">≋</span>
+              <span id="soften-title">揉软一下</span>
+            </span>
+            <span id="soften-sub" class="soften-sub">挤进空隙 · 消耗 60</span>
+          </button>
+
+          <button type="button" id="btn-tilt-right" class="tilt-btn" aria-label="向右倾斜果池">
+            <span class="tilt-title">↷ 右倾</span>
+            <span class="tilt-cost">10/秒</span>
+          </button>
+        </div>
+
+        <div class="energy-line">
+          <div class="energy-head">
+            <span class="energy-label">果汁能量</span>
+            <span class="energy-meta">
+              <strong id="energy-value">60</strong><span class="energy-max">/100</span>
+              <span class="energy-gain">合成 +2</span>
+            </span>
+          </div>
+          <progress id="energy-bar" max="100" value="60"></progress>
+        </div>
+
+        <div class="round-actions">
+          <span class="cancel-hint">拖出果池再松手，可取消投放</span>
+          <button type="button" id="btn-restart" class="link-btn">重新开始 ↻</button>
+        </div>
+
+        <div class="softness-note">
+          <span class="note-kicker">一个小窍门</span>
+          <p class="note-body">小水果卡住时，试试揉软。</p>
+          <button type="button" id="btn-open-lesson" class="text-action-btn">看看怎么挤过去 ↗</button>
+        </div>
+
+        <div class="keyboard-note" aria-label="键盘快捷键">
+          <span><kbd>←</kbd><kbd>→</kbd> 瞄准</span>
+          <span>·</span>
+          <span><kbd>Enter</kbd> 投放</span>
+          <span>·</span>
+          <span><kbd>A</kbd><kbd>D</kbd> 倾斜</span>
+          <span>·</span>
+          <span><kbd>Space</kbd> 揉软</span>
+          <span>·</span>
+          <span><kbd>P</kbd> 暂停</span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom 11-Tier Fruit Evolution Route -->
+    <section class="fruit-route" aria-label="水果合成路线图">
+      <div class="route-header">
+        <h2 class="route-title">从小蓝莓到大西瓜</h2>
+        <p id="route-caption" class="route-caption">两颗蓝莓，合成一颗葡萄。</p>
+      </div>
+      <div id="route-fruits" class="route-fruits" role="list"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span class="footer-motto">慢慢来，软着玩。</span>
+      <button type="button" id="btn-reduce-motion" class="footer-toggle" aria-pressed="false">
+        减少动态效果
+      </button>
+    </footer>
+  </div>
+
+  <!-- MODAL 1: How to Play (玩法) -->
+  <div id="modal-rules" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="modal-sheet modal-rules-sheet">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">HOW TO PLAY</p>
+          <h2 id="rules-title">果冻工坊 · 玩法说明</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="关闭">✕</button>
+      </div>
+
+      <ol class="rules-list">
+        <li>
+          <span class="rule-num">01</span>
+          <div>
+            <strong>瞄准投放，随时反悔</strong>
+            <p>在果池内左右移动挑选落点，松手落下。如果不满意，把指针拖出果池再松手即可取消投放。</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-num">02</span>
+          <div>
+            <strong>11 级同果合成与连击</strong>
+            <p>两颗相同水果碰在一起就会合成更大一颗，从蓝莓一路合到西瓜。短时间内连续合成会触发连击加分。</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-num">03</span>
+          <div>
+            <strong>揉软一下 &amp; 倾斜果池</strong>
+            <p>「揉软一下」消耗 60 果汁能量，让全场水果变软 2.4 秒，轻松挤过窄缝；按住「左倾 / 右倾」消耗 10 能量/秒。每次合成恢复 +2 能量。</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-num">04</span>
+          <div>
+            <strong>留点空隙，西瓜可继续冲分</strong>
+            <p>水果稳稳超过顶部红色虚线满 3 秒本局结束。合出大西瓜后不会消除，可以留在池里继续冲更高分。</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" id="btn-rules-to-lesson">练一次揉软 ↗</button>
+        <button type="button" class="primary-btn" data-close-modal>回到游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Interactive Softening Lesson (揉软练习) -->
+  <div id="modal-lesson" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="lesson-title">
+    <div class="modal-sheet modal-lesson-sheet">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">SOFTEN PRACTICE</p>
+          <h2 id="lesson-title">揉软练习 · 挤过窄缝</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="关闭">✕</button>
+      </div>
+
+      <p id="lesson-status" class="lesson-status">差一点，就能碰到伙伴。</p>
+
+      <div class="lesson-stage-wrap">
+        <canvas id="lesson-canvas" width="360" height="360"></canvas>
+      </div>
+
+      <div class="lesson-controls">
+        <button type="button" id="btn-lesson-soften" class="soften-button lesson-soften-btn">
+          <span class="soften-main">
+            <span class="soften-wave" aria-hidden="true">≋</span>
+            <span id="lesson-soften-label">揉软看看</span>
+          </span>
+        </button>
+        <button type="button" id="btn-lesson-reset" class="secondary-btn">重放一遍 ↻</button>
+        <button type="button" class="primary-btn" data-close-modal>回到游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Motion Lab (慢镜头) -->
+  <div id="modal-lab" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="lab-title">
+    <div class="modal-sheet modal-lab-sheet">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">MOTION LAB</p>
+          <h2 id="lab-title">慢镜头 · 18 节点软体观察</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="关闭">✕</button>
+      </div>
+
+      <div class="lab-toolbar">
+        <div class="lab-presets" role="group" aria-label="预设场景">
+          <button type="button" class="lab-chip is-active" data-lab-scene="drop">单果落地</button>
+          <button type="button" class="lab-chip" data-lab-scene="collide">大小碰撞</button>
+          <button type="button" class="lab-chip" data-lab-scene="merge">同果合成</button>
+        </div>
+
+        <label class="lab-checkbox">
+          <input type="checkbox" id="lab-show-nodes" checked />
+          <span>显示真实节点</span>
+        </label>
+      </div>
+
+      <div class="lab-stage-wrap">
+        <canvas id="lab-canvas" width="440" height="340"></canvas>
+        <div id="lab-readout" class="lab-readout">
+          <span id="lab-clock">0.000 s</span>
+          <span id="lab-metrics">苹果 · -- × -- px (W/H --)</span>
+        </div>
+      </div>
+
+      <div class="lab-scrubber-row">
+        <input type="range" id="lab-scrubber" min="0" max="0" value="0" aria-label="时间轴拖动" />
+      </div>
+
+      <div class="lab-controls">
+        <button type="button" id="btn-lab-speed" class="secondary-btn">0.25x</button>
+        <button type="button" id="btn-lab-play" class="secondary-btn">暂停</button>
+        <button type="button" id="btn-lab-step" class="secondary-btn">+1 帧</button>
+        <button type="button" id="btn-lab-reset" class="secondary-btn">重来</button>
+        <button type="button" class="primary-btn" data-close-modal>回到游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Restart Confirmation (重新开始确认) -->
+  <div id="modal-restart" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="restart-title">
+    <div class="modal-sheet modal-compact-sheet">
+      <p class="modal-kicker">NEW POOL</p>
+      <h2 id="restart-title">换一池新水果？</h2>
+      <p class="modal-desc">当前进度会清空重来，最高纪录会为你保留。</p>
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" data-close-modal>先继续玩</button>
+        <button type="button" class="primary-btn danger-btn" id="btn-confirm-restart">换一池新水果</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Game Over Result (本局结算) -->
+  <div id="modal-gameover" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+    <div class="modal-sheet modal-gameover-sheet">
+      <p class="modal-kicker">POOL FULL</p>
+      <h2 id="gameover-title">这一池满满当当啦</h2>
+      <p id="gameover-sub" class="modal-desc">休息一下，再合一颗更大的。</p>
+
+      <div class="gameover-showcase">
+        <canvas id="gameover-fruit" width="180" height="180"></canvas>
+        <div class="gameover-stats">
+          <div class="stat-item">
+            <span>本局得分</span>
+            <strong id="go-score">0</strong>
+            <em id="go-new-best" class="new-best-pill" hidden>新纪录！</em>
+          </div>
+          <div class="stat-item">
+            <span>最高合到</span>
+            <strong id="go-highest">蓝莓</strong>
+          </div>
+          <div class="stat-item">
+            <span>总合成次数</span>
+            <strong id="go-merges">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="primary-btn" id="btn-play-again">再来一局 ↻</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="src/constants.js"></script>
+  <script defer src="src/softbody.js"></script>
+  <script defer src="src/renderer.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/modals.js"></script>
+  <script defer src="src/game.js"></script>
+</body>
+</html>
