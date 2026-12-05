@@ -14,6 +14,9 @@
         MM.BOARD.height
       );
       this.nextCtx = MM.Renderer.setupHiDPICanvas(this.dom.nextCanvas, 130, 130);
+      this.nextMobileCtx = this.dom.nextMobileCanvas
+        ? MM.Renderer.setupHiDPICanvas(this.dom.nextMobileCanvas, 50, 50)
+        : null;
 
       this.world = new MM.SoftBodyWorld({
         width: MM.BOARD.width,
@@ -87,6 +90,7 @@
         goalCanvas: document.getElementById('goal-fruit'),
         gameCanvas: document.getElementById('game'),
         nextCanvas: document.getElementById('next-fruit'),
+        nextMobileCanvas: document.getElementById('next-mobile'),
         nextName: document.getElementById('next-name'),
         boardWrap: document.getElementById('board-wrap'),
         boardMessage: document.getElementById('board-message'),
@@ -263,6 +267,10 @@
       this.nextCtx.clearRect(0, 0, 130, 130);
       const previewR = clamp(fruit.radius * 1.15, 22, 44);
       MM.Renderer.drawStaticFruit(this.nextCtx, this.nextTier, 65, 68, previewR);
+      if (this.nextMobileCtx) {
+        this.nextMobileCtx.clearRect(0, 0, 50, 50);
+        MM.Renderer.drawStaticFruit(this.nextMobileCtx, this.nextTier, 25, 26, clamp(fruit.radius * 0.52, 11, 19));
+      }
       this.dom.nextName.textContent = fruit.name;
     }
 

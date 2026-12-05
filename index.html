@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f2e8" />
   <title>软西瓜 · 果冻工坊</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -58,7 +59,7 @@
           <span class="overline-dot" aria-hidden="true"></span>
           <span>一小池，软乎乎</span>
         </div>
-        <h1 class="hero-title">揉一揉，合个大西瓜<span class="accent-dot">。</span></h1>
+        <h1 class="hero-title">揉一揉，<br>合个大西瓜<span class="accent-dot">。</span></h1>
         <p class="hero-desc">
           每颗水果都是软弹果冻。落池后会轻轻压扁、回弹；卡在窄缝里时，试着揉软一下或倾斜果池，帮它们滑到一起。
         </p>
@@ -89,6 +90,10 @@
           <div class="score-block score-block-right">
             <span class="score-label">最高纪录</span>
             <strong id="best" class="score-number score-best">0</strong>
+          </div>
+          <div class="mobile-next" aria-label="下一颗水果">
+            <span class="mobile-next-label">下一颗</span>
+            <canvas id="next-mobile" width="100" height="100"></canvas>
           </div>
         </div>
 

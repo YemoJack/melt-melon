@@ -27,12 +27,13 @@ html,
 body {
   margin: 0;
   padding: 0;
-  min-height: 100%;
+  height: 100%;
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 /* Subtle paper dot grain */
@@ -52,19 +53,25 @@ body {
   position: relative;
   z-index: 1;
   max-width: 1230px;
+  height: 100dvh;
   margin: 0 auto;
-  padding: 16px 28px 28px;
+  padding: 10px 24px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
 }
 
 /* Masthead */
 .masthead {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 14px;
+  gap: 12px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 22px;
+  margin-bottom: 6px;
 }
 
 .brand {
@@ -182,18 +189,19 @@ body {
 
 /* Main 3-Column Grid */
 .studio-grid {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) minmax(340px, 460px) minmax(240px, 1fr);
-  gap: 32px;
-  align-items: start;
+  grid-template-columns: minmax(200px, 1fr) auto minmax(240px, 1fr);
+  gap: clamp(18px, 2.8vw, 38px);
+  align-items: center;
 }
 
 /* Left Column: Introduction */
 .introduction {
-  padding-top: 12px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .overline {
@@ -217,11 +225,12 @@ body {
 .hero-title {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(26px, 2.8vw, 36px);
   line-height: 1.24;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .accent-dot {
@@ -230,13 +239,13 @@ body {
 
 .hero-desc {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.75;
+  font-size: 13px;
+  line-height: 1.65;
   color: var(--muted);
 }
 
 .goal-showcase {
-  margin: 12px 0 4px;
+  margin: 6px 0 2px;
   display: flex;
   justify-content: center;
 }
@@ -245,8 +254,8 @@ body {
   position: relative;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 16px 20px 14px;
+  border-radius: 20px;
+  padding: 12px 16px 10px;
   box-shadow: var(--shadow-soft);
   transform: rotate(-7deg);
   transition: transform 0.3s ease;
@@ -260,37 +269,37 @@ body {
 .goal-card::before {
   content: "";
   position: absolute;
-  top: -10px;
+  top: -9px;
   left: 50%;
   transform: translateX(-50%) rotate(2deg);
-  width: 68px;
-  height: 19px;
+  width: 62px;
+  height: 17px;
   background: rgba(219, 233, 141, 0.65);
   border: 1px solid rgba(140, 170, 91, 0.35);
   border-radius: 3px;
 }
 
 #goal-fruit {
-  width: 176px;
-  height: 176px;
+  width: clamp(120px, 18vh, 168px);
+  height: clamp(120px, 18vh, 168px);
   display: block;
   margin: 0 auto;
 }
 
 .goal-caption {
-  margin-top: 6px;
+  margin-top: 4px;
   font-family: var(--serif);
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink);
 }
 
 .leaf-note {
-  margin: 10px 0 0;
+  margin: 4px 0 0;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -299,13 +308,13 @@ body {
   font-size: 14px;
 }
 
-/* Center Column: Play Board */
+/* Center Column: Play Board (height-driven so entire page fits 100dvh without scroll) */
 .play-column {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  width: 100%;
-  max-width: 460px;
+  width: min(420px, calc((100dvh - 332px) * 0.71875));
+  min-width: 240px;
   margin: 0 auto;
 }
 
@@ -313,8 +322,30 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding: 0 6px 10px;
+  padding: 0 6px 4px;
   gap: 12px;
+}
+
+.mobile-next {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 2px 8px 2px 7px;
+}
+
+.mobile-next-label {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+#next-mobile {
+  width: 30px;
+  height: 30px;
+  display: block;
 }
 
 .score-block {
@@ -561,11 +592,11 @@ body {
 
 /* Tilt Bar Indicator under Tank */
 .tilt-indicator-wrap {
-  height: 14px;
+  height: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 6px;
+  margin-top: 3px;
 }
 
 .tilt-indicator {
@@ -582,12 +613,12 @@ body {
 
 /* Coach Tutorial Strip */
 .coach {
-  margin-top: 8px;
+  margin-top: 4px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 14px;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: 12px;
   background: var(--card);
   border: 1px solid var(--line);
 }
@@ -598,19 +629,19 @@ body {
 
 .coach-step {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--leaf);
   background: rgba(219, 233, 141, 0.52);
-  padding: 3px 7px;
-  border-radius: 7px;
+  padding: 2px 6px;
+  border-radius: 6px;
   flex-shrink: 0;
 }
 
 .coach-text {
   margin: 0;
-  font-size: 12.5px;
-  line-height: 1.5;
+  font-size: 11.5px;
+  line-height: 1.4;
   color: var(--ink);
   flex: 1;
 }
@@ -619,10 +650,10 @@ body {
   border: none;
   background: transparent;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11.5px;
   cursor: pointer;
   white-space: nowrap;
-  padding: 4px 6px;
+  padding: 3px 6px;
   border-radius: 6px;
 }
 
@@ -633,10 +664,9 @@ body {
 
 /* Right Column: Companion Panel */
 .companion {
-  padding-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
 /* Taped Paper Next Ticket */
@@ -644,15 +674,15 @@ body {
   position: relative;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 16px 18px 14px;
+  border-radius: 16px;
+  padding: 12px 14px 10px;
   box-shadow: var(--shadow-soft);
   transform: rotate(2deg);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  max-width: 210px;
+  gap: 4px;
+  max-width: 192px;
   align-self: center;
   width: 100%;
 }
@@ -660,39 +690,39 @@ body {
 .next-ticket::before {
   content: "";
   position: absolute;
-  top: -10px;
+  top: -9px;
   left: 50%;
   transform: translateX(-50%) rotate(-3deg);
-  width: 62px;
-  height: 18px;
+  width: 56px;
+  height: 16px;
   background: rgba(235, 224, 184, 0.72);
   border: 1px solid rgba(190, 178, 138, 0.4);
   border-radius: 2px;
 }
 
 .ticket-label {
-  font-size: 11.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--muted);
 }
 
 .ticket-canvas-wrap {
-  width: 96px;
-  height: 96px;
+  width: clamp(68px, 10vh, 88px);
+  height: clamp(68px, 10vh, 88px);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 #next-fruit {
-  width: 96px;
-  height: 96px;
+  width: 100%;
+  height: 100%;
   display: block;
 }
 
 .ticket-name {
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: 15.5px;
   color: var(--ink);
 }
 
@@ -802,6 +832,7 @@ body {
   font-family: var(--serif);
   font-size: 16px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .soften-wave {
@@ -986,56 +1017,67 @@ body {
   margin-right: 2px;
 }
 
-/* Bottom 11-Tier Fruit Route */
+/* Bottom 11-Tier Fruit Route (compact single horizontal bar) */
 .fruit-route {
-  margin-top: 28px;
-  padding: 16px 20px 18px;
+  flex-shrink: 0;
+  margin-top: 8px;
+  padding: 7px 16px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 6px 20px rgba(36, 70, 56, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(36, 70, 56, 0.04);
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .route-header {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 148px;
+  flex-shrink: 0;
 }
 
 .route-title {
   margin: 0;
   font-family: var(--serif);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink);
 }
 
 .route-caption {
   margin: 0;
-  font-size: 13px;
+  font-size: 11px;
+  line-height: 1.35;
   color: var(--leaf);
   font-weight: 500;
 }
 
 .route-fruits {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: 2px;
   overflow-x: auto;
-  padding: 4px 2px;
+  padding: 2px;
+  scrollbar-width: none;
+}
+
+.route-fruits::-webkit-scrollbar {
+  display: none;
 }
 
 .route-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 6px 6px 5px;
-  border-radius: 14px;
+  gap: 2px;
+  padding: 3px 4px;
+  border-radius: 11px;
   border: 1.5px solid transparent;
   background: transparent;
   cursor: pointer;
@@ -1055,32 +1097,33 @@ body {
 }
 
 .route-item canvas {
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   display: block;
 }
 
 .route-item span {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--ink);
   font-weight: 500;
 }
 
 .route-chevron {
   color: #b7c0ad;
-  font-size: 15px;
+  font-size: 13px;
   flex-shrink: 0;
   user-select: none;
 }
 
 /* Footer */
 .page-footer {
-  margin-top: 18px;
-  padding-top: 12px;
+  flex-shrink: 0;
+  margin-top: 6px;
+  padding-top: 2px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--muted);
 }
 
@@ -1496,75 +1539,350 @@ body[data-reduced="true"] .next-ticket {
   transform: none !important;
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 1080px) {
-  .studio-grid {
-    grid-template-columns: minmax(320px, 460px) minmax(240px, 1fr);
-    gap: 24px;
+/* Responsive Breakpoints — Single-Screen Zero-Scroll across Desktop, iPad, and iPhone */
+
+/* Compact short laptop screens (e.g., 1280x720 / 1366x768) */
+@media (min-width: 1081px) and (max-height: 780px) {
+  .page-shell {
+    padding: 8px 20px 8px;
+  }
+
+  .masthead {
+    padding-bottom: 7px;
+    margin-bottom: 4px;
+  }
+
+  #brand-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .play-column {
+    width: min(390px, calc((100dvh - 320px) * 0.71875));
+  }
+
+  .score-number {
+    font-size: 27px;
+  }
+
+  .score-best {
+    font-size: 21px;
+  }
+
+  .companion {
+    gap: 8px;
+  }
+
+  .softness-note {
+    padding: 9px 12px;
+  }
+
+  .keyboard-note {
+    font-size: 10.5px;
+  }
+
+  .fruit-route {
+    padding: 5px 14px;
+    margin-top: 6px;
+  }
+
+  .route-item canvas {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* iPad Portrait & Landscape (681px - 1080px): Clean 2-Column Single Screen */
+@media (max-width: 1080px) and (min-width: 681px) {
+  .page-shell {
+    padding: max(10px, env(safe-area-inset-top)) 20px max(10px, env(safe-area-inset-bottom));
   }
 
   .introduction {
     display: none;
   }
-}
-
-@media (max-width: 820px) {
-  .page-shell {
-    padding: 12px 14px 24px;
-  }
 
   .studio-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: auto minmax(220px, 260px);
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .play-column {
+    width: min(430px, calc(100vw - 310px), calc((100dvh - 332px) * 0.71875));
+    min-width: 240px;
   }
 
   .companion {
-    max-width: 460px;
-    margin: 0 auto;
-    width: 100%;
+    gap: 12px;
   }
 
-  .next-ticket {
-    flex-direction: row;
-    justify-content: center;
-    max-width: none;
-    transform: none;
-    padding: 10px 16px;
-    gap: 14px;
+  .touch-controls {
+    grid-template-columns: 58px 1fr 58px;
+    gap: 6px;
   }
 
-  .next-ticket::before {
-    display: none;
-  }
-
-  .ticket-canvas-wrap,
-  #next-fruit {
-    width: 58px;
-    height: 58px;
+  .soften-main {
+    font-size: 15px;
   }
 
   .keyboard-note {
     display: none;
   }
-}
 
-@media (max-width: 520px) {
-  .masthead {
-    flex-direction: column;
-    align-items: flex-start;
+  .route-header {
+    min-width: 112px;
   }
 
-  .utility-nav {
-    width: 100%;
+  .route-caption {
+    display: none;
+  }
+}
+
+/* iPhone / Mobile (<= 680px): Full Single-Screen Zero-Scroll Touch Layout */
+@media (max-width: 680px) {
+  .page-shell {
+    padding: max(6px, env(safe-area-inset-top)) 10px max(6px, env(safe-area-inset-bottom));
     justify-content: space-between;
   }
 
+  .masthead {
+    padding-bottom: 6px;
+    margin-bottom: 2px;
+    gap: 6px;
+  }
+
+  #brand-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .brand-divider,
+  .brand-edition,
+  .brand-sub {
+    display: none;
+  }
+
+  .utility-nav {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
   .nav-btn {
-    padding: 6px 10px;
-    font-size: 12px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    gap: 3px;
+  }
+
+  #btn-rules span:last-child,
+  #sound-label,
+  #pause-label {
+    display: none;
+  }
+
+  .studio-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .introduction,
+  .next-ticket,
+  .softness-note,
+  .keyboard-note,
+  .page-footer {
+    display: none;
+  }
+
+  .play-column {
+    width: min(calc(100vw - 20px), calc((100dvh - 304px) * 0.71875));
+    min-width: 210px;
+  }
+
+  .score-bar {
+    padding: 0 2px 3px;
+    align-items: center;
+  }
+
+  .score-label {
+    font-size: 10px;
+  }
+
+  .score-number {
+    font-size: 23px;
+  }
+
+  .score-best {
+    font-size: 18px;
+  }
+
+  .score-block-right {
+    margin-left: auto;
+    margin-right: 4px;
+  }
+
+  .mobile-next {
+    display: inline-flex;
+  }
+
+  .tilt-indicator-wrap {
+    height: 6px;
+    margin-top: 2px;
+  }
+
+  .coach {
+    margin-top: 2px;
+    padding: 4px 8px;
+    gap: 6px;
+  }
+
+  .coach-step {
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+
+  .coach-text {
+    font-size: 10.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .coach-skip {
+    font-size: 10.5px;
+    padding: 2px 4px;
+  }
+
+  .companion {
+    width: min(calc(100vw - 20px), 420px);
+    gap: 6px;
   }
 
   .touch-controls {
-    grid-template-columns: 66px 1fr 66px;
+    grid-template-columns: 64px 1fr 64px;
+    gap: 6px;
+  }
+
+  .tilt-btn {
+    padding: 6px 4px;
+    border-radius: 12px;
+  }
+
+  .tilt-title {
+    font-size: 12px;
+  }
+
+  .tilt-cost {
+    font-size: 9.5px;
+  }
+
+  .soften-button {
+    padding: 7px 10px;
+    border-radius: 13px;
+  }
+
+  .soften-main {
+    font-size: 14.5px;
+  }
+
+  .soften-sub {
+    font-size: 10px;
+  }
+
+  .energy-line {
+    padding: 6px 10px;
+    border-radius: 11px;
+    gap: 4px;
+  }
+
+  .energy-head {
+    font-size: 11px;
+  }
+
+  #energy-value {
+    font-size: 13px;
+  }
+
+  #energy-bar {
+    height: 6px;
+  }
+
+  .round-actions {
+    font-size: 10.5px;
+  }
+
+  .link-btn {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+
+  .fruit-route {
+    margin-top: 4px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    gap: 6px;
+  }
+
+  .route-header {
+    display: none;
+  }
+
+  .route-item {
+    padding: 2px 3px;
+    gap: 1px;
+  }
+
+  .route-item canvas {
+    width: 26px;
+    height: 26px;
+  }
+
+  .route-item span {
+    font-size: 9px;
+  }
+
+  .route-chevron {
+    font-size: 11px;
+  }
+}
+
+/* Short iPhone screens (e.g., iPhone SE 375x667) */
+@media (max-width: 680px) and (max-height: 700px) {
+  .coach {
+    display: none;
+  }
+
+  .play-column {
+    width: min(calc(100vw - 20px), calc((100dvh - 312px) * 0.71875));
+  }
+}
+
+/* Fallback for ultra-short landscape windows so content never gets clipped */
+@media (max-height: 520px) {
+  html,
+  body {
+    overflow-y: auto;
+    height: auto;
+  }
+
+  .page-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
   }
 }
